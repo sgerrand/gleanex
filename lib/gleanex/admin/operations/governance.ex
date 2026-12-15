@@ -32,6 +32,42 @@ defmodule Gleanex.Admin.Governance do
   end
 
   @doc """
+  Creates guardrails violations export
+
+  Creates a new guardrails violations export job. Returns immediately with status PENDING; poll GET /agents/guardrails/violations/exports/{id} until the job reaches a terminal state, then download the file.
+
+  ## Request Body
+
+  **Content Types**: `application/json; charset=UTF-8`
+  """
+  @spec createguardrailsviolationsexport(
+          body :: Gleanex.Admin.ExportGuardrailsViolationsRequest.t(),
+          opts :: keyword
+        ) :: {:ok, Gleanex.Admin.GuardrailsViolationsExport.t()} | {:error, Gleanex.Error.t()}
+  def createguardrailsviolationsexport(body, opts \\ []) do
+    client = opts[:client] || @default_client
+
+    client.request(%{
+      args: [body: body],
+      call: {Gleanex.Admin.Governance, :createguardrailsviolationsexport},
+      url: "/agents/guardrails/violations/exports",
+      body: body,
+      method: :post,
+      request: [
+        {"application/json; charset=UTF-8", {Gleanex.Admin.ExportGuardrailsViolationsRequest, :t}}
+      ],
+      response: [
+        {200, {Gleanex.Admin.GuardrailsViolationsExport, :t}},
+        {400, :null},
+        {403, :null},
+        {409, :null},
+        {500, :null}
+      ],
+      opts: opts
+    })
+  end
+
+  @doc """
   Creates new policy
 
   Creates a new policy with specified specifications and returns its id.
@@ -123,6 +159,33 @@ defmodule Gleanex.Admin.Governance do
   end
 
   @doc """
+  Downloads guardrails violations export
+
+  Downloads the completed export file as an NDJSON stream (one violation per line).
+  """
+  @spec downloadguardrailsviolationsexport(id :: String.t(), opts :: keyword) ::
+          {:ok, String.t()} | {:error, Gleanex.Error.t()}
+  def downloadguardrailsviolationsexport(id, opts \\ []) do
+    client = opts[:client] || @default_client
+
+    client.request(%{
+      args: [id: id],
+      call: {Gleanex.Admin.Governance, :downloadguardrailsviolationsexport},
+      url: "/agents/guardrails/violations/exports/#{id}/download",
+      method: :get,
+      response: [
+        {200, :string},
+        {403, :null},
+        {404, :null},
+        {409, :null},
+        {412, :null},
+        {500, :null}
+      ],
+      opts: opts
+    })
+  end
+
+  @doc """
   Downloads violations CSV for policy
 
   Downloads CSV violations report for a specific policy id. This does not support continuous policies.
@@ -195,6 +258,31 @@ defmodule Gleanex.Admin.Governance do
   end
 
   @doc """
+  Gets guardrails violations export
+
+  Gets export metadata and polls the job status.
+  """
+  @spec getguardrailsviolationsexport(id :: String.t(), opts :: keyword) ::
+          {:ok, Gleanex.Admin.GuardrailsViolationsExport.t()} | {:error, Gleanex.Error.t()}
+  def getguardrailsviolationsexport(id, opts \\ []) do
+    client = opts[:client] || @default_client
+
+    client.request(%{
+      args: [id: id],
+      call: {Gleanex.Admin.Governance, :getguardrailsviolationsexport},
+      url: "/agents/guardrails/violations/exports/#{id}",
+      method: :get,
+      response: [
+        {200, {Gleanex.Admin.GuardrailsViolationsExport, :t}},
+        {403, :null},
+        {404, :null},
+        {500, :null}
+      ],
+      opts: opts
+    })
+  end
+
+  @doc """
   Gets specified policy
 
   Fetches the specified policy version, or the latest if no version is provided.
@@ -258,6 +346,31 @@ defmodule Gleanex.Admin.Governance do
       method: :get,
       response: [
         {200, {Gleanex.Admin.ListDlpFindingsExportsResponse, :t}},
+        {403, :null},
+        {500, :null}
+      ],
+      opts: opts
+    })
+  end
+
+  @doc """
+  Lists guardrails violations exports
+
+  Lists all guardrails violations exports ordered by start time descending.
+  """
+  @spec listguardrailsviolationsexports(opts :: keyword) ::
+          {:ok, Gleanex.Admin.ListGuardrailsViolationsExportsResponse.t()}
+          | {:error, Gleanex.Error.t()}
+  def listguardrailsviolationsexports(opts \\ []) do
+    client = opts[:client] || @default_client
+
+    client.request(%{
+      args: [],
+      call: {Gleanex.Admin.Governance, :listguardrailsviolationsexports},
+      url: "/agents/guardrails/violations/exports",
+      method: :get,
+      response: [
+        {200, {Gleanex.Admin.ListGuardrailsViolationsExportsResponse, :t}},
         {403, :null},
         {500, :null}
       ],

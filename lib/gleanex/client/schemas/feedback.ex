@@ -75,6 +75,7 @@ defmodule Gleanex.Client.Feedback do
            "SUMMARY",
            "GENERAL",
            "PRISM",
+           "GERALD",
            "PROMPTS"
          ]},
       channels: [enum: ["COMPANY", "GLEAN"]],

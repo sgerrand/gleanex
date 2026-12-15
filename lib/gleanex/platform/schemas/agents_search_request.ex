@@ -3,15 +3,19 @@ defmodule Gleanex.Platform.AgentsSearchRequest do
   Provides struct and type for a AgentsSearchRequest
   """
 
-  @type t :: %__MODULE__{name: String.t() | nil}
+  @type t :: %__MODULE__{
+          cursor: String.t() | nil,
+          name: String.t() | nil,
+          page_size: integer | nil
+        }
 
-  defstruct [:name]
+  defstruct [:cursor, :name, :page_size]
 
   @doc false
   @spec __fields__(atom) :: keyword
   def __fields__(type \\ :t)
 
   def __fields__(:t) do
-    [name: :string]
+    [cursor: :string, name: :string, page_size: :integer]
   end
 end

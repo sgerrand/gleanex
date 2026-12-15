@@ -23,7 +23,7 @@ defmodule Gleanex.Platform.AgentRun do
       input: :map,
       messages: [{Gleanex.Platform.Message, :t}],
       metadata: :map,
-      status: {:enum, ["error", "success"]}
+      status: {:enum, ["error", "success", "requires_input"]}
     ]
   end
 end

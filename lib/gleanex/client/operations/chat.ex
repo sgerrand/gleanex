@@ -176,6 +176,39 @@ defmodule Gleanex.Client.Chat do
   end
 
   @doc """
+  Download a document image
+
+  Download an image from an indexed document, such as an image linked in a chat response. Chat responses link these images as `/api/v1/images?key=<key>`; pass the same key here. Returns the image bytes with a Content-Type header matching the image format. Only document images are supported, and the caller must have access to the source document.
+
+  ## Options
+
+    * `key`: Image key from the image URL in a chat response.
+
+  """
+  @spec get_image(opts :: keyword) :: {:ok, binary} | {:error, Gleanex.Error.t()}
+  def get_image(opts \\ []) do
+    client = opts[:client] || @default_client
+    query = Keyword.take(opts, [:key])
+
+    client.request(%{
+      args: [],
+      call: {Gleanex.Client.Chat, :get_image},
+      url: "/images",
+      method: :get,
+      query: query,
+      response: [
+        {200, {:string, "binary"}},
+        {400, :null},
+        {401, :null},
+        {403, :null},
+        {404, :null},
+        {500, :null}
+      ],
+      opts: opts
+    })
+  end
+
+  @doc """
   Retrieves a Chat
 
   Retrieves the chat history between Glean Assistant and the user for a given Chat.
@@ -372,6 +405,7 @@ defmodule Gleanex.Client.Chat do
           id: String.t() | nil,
           name: String.t() | nil,
           permissions: Gleanex.Client.ObjectPermissions.t() | nil,
+          status: String.t() | nil,
           updateTime: integer | nil
         }
 
@@ -384,6 +418,7 @@ defmodule Gleanex.Client.Chat do
     :id,
     :name,
     :permissions,
+    :status,
     :updateTime
   ]
 
@@ -401,6 +436,7 @@ defmodule Gleanex.Client.Chat do
       id: :string,
       name: :string,
       permissions: {Gleanex.Client.ObjectPermissions, :t},
+      status: {:enum, ["SUCCESS", "ERROR", "IN_PROGRESS", "CANCELLED"]},
       updateTime: :integer
     ]
   end

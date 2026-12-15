@@ -6,11 +6,13 @@ defmodule Gleanex.Platform.ChatCreateRequest do
   @type t :: %__MODULE__{
           conversation_id: String.t() | nil,
           input: String.t() | [map],
+          model: Gleanex.Platform.ChatCreateRequestModel.t() | nil,
+          reasoning_effort: Gleanex.Platform.ChatCreateRequestReasoningEffort.t() | nil,
           store: boolean | nil,
           stream: boolean | nil
         }
 
-  defstruct [:conversation_id, :input, :store, :stream]
+  defstruct [:conversation_id, :input, :model, :reasoning_effort, :store, :stream]
 
   @doc false
   @spec __fields__(atom) :: keyword
@@ -20,6 +22,8 @@ defmodule Gleanex.Platform.ChatCreateRequest do
     [
       conversation_id: :string,
       input: {:union, [:string, [:map]]},
+      model: {Gleanex.Platform.ChatCreateRequestModel, :t},
+      reasoning_effort: {Gleanex.Platform.ChatCreateRequestReasoningEffort, :t},
       store: :boolean,
       stream: :boolean
     ]

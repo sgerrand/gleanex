@@ -73,7 +73,7 @@ defmodule Gleanex.Client.Shortcuts do
       method: :post,
       query: query,
       request: [{"application/json", {Gleanex.Client.DeleteShortcutRequest, :t}}],
-      response: [{200, :null}, {400, :null}, {401, :null}, {429, :null}],
+      response: [{200, :null}, {400, :null}, {401, :null}, {403, :null}, {429, :null}],
       opts: opts
     })
   end
@@ -191,6 +191,7 @@ defmodule Gleanex.Client.Shortcuts do
         {200, {Gleanex.Client.UpdateShortcutResponse, :t}},
         {400, :null},
         {401, :null},
+        {403, :null},
         {429, :null}
       ],
       opts: opts

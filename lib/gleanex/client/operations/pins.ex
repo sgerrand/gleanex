@@ -38,6 +38,7 @@ defmodule Gleanex.Client.Pins do
         {200, {Gleanex.Client.PinDocument, :t}},
         {400, :null},
         {401, :null},
+        {403, :null},
         {429, :null}
       ],
       opts: opts
@@ -77,6 +78,8 @@ defmodule Gleanex.Client.Pins do
         {200, {Gleanex.Client.GetPinResponse, :t}},
         {400, :null},
         {401, :null},
+        {403, :null},
+        {404, :null},
         {429, :null}
       ],
       opts: opts

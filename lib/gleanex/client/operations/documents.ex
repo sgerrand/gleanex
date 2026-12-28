@@ -39,6 +39,7 @@ defmodule Gleanex.Client.Documents do
         {400, :null},
         {401, :null},
         {403, :null},
+        {404, :null},
         {429, :null}
       ],
       opts: opts
@@ -88,7 +89,7 @@ defmodule Gleanex.Client.Documents do
   @doc """
   Read documents by facets
 
-  Read the documents including metadata (does not include enhanced metadata via `/documentmetadata`) macthing the given facet conditions.
+  Read documents matching the given facet conditions, including metadata but not the enhanced metadata available through `/documentmetadata`. Reading documents by facets must be enabled for your deployment.
 
   ## Options
 

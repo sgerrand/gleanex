@@ -7,11 +7,10 @@ defmodule Gleanex.Client.Workflow do
           id: String.t() | nil,
           permissions: Gleanex.Client.ObjectPermissions.t() | nil,
           showOrganizationAsAuthor: boolean | nil,
-          verified: boolean | nil,
-          webhookUrl: String.t() | nil
+          verified: boolean | nil
         }
 
-  defstruct [:id, :permissions, :showOrganizationAsAuthor, :verified, :webhookUrl]
+  defstruct [:id, :permissions, :showOrganizationAsAuthor, :verified]
 
   @doc false
   @spec __fields__(atom) :: keyword
@@ -22,8 +21,7 @@ defmodule Gleanex.Client.Workflow do
       id: :string,
       permissions: {Gleanex.Client.ObjectPermissions, :t},
       showOrganizationAsAuthor: :boolean,
-      verified: :boolean,
-      webhookUrl: :string
+      verified: :boolean
     ]
   end
 end

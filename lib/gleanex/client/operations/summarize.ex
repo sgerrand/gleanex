@@ -38,6 +38,7 @@ defmodule Gleanex.Client.Summarize do
         {200, {Gleanex.Client.SummarizeResponse, :t}},
         {400, :null},
         {401, :null},
+        {404, :null},
         {429, :null}
       ],
       opts: opts

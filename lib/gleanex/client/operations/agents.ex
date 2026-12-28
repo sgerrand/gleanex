@@ -68,6 +68,7 @@ defmodule Gleanex.Client.Agents do
       response: [
         {200, :string},
         {400, :null},
+        {401, :null},
         {403, :null},
         {404, :string},
         {409, :string},
@@ -102,6 +103,7 @@ defmodule Gleanex.Client.Agents do
       response: [
         {200, {Gleanex.Client.AgentRunWaitResponse, :t}},
         {400, :null},
+        {401, :null},
         {403, :null},
         {404, :null},
         {409, :null},
@@ -181,6 +183,7 @@ defmodule Gleanex.Client.Agents do
       response: [
         {200, {Gleanex.Client.Agent, :t}},
         {400, :null},
+        {401, :null},
         {403, :null},
         {404, :string},
         {500, :null}
@@ -215,6 +218,7 @@ defmodule Gleanex.Client.Agents do
       response: [
         {200, {Gleanex.Client.AgentSchemas, :t}},
         {400, :null},
+        {401, :null},
         {403, :null},
         {404, :string},
         {422, :string},
@@ -291,6 +295,7 @@ defmodule Gleanex.Client.Agents do
       response: [
         {200, {Gleanex.Client.SearchAgentsResponse, :t}},
         {400, :null},
+        {401, :null},
         {403, :null},
         {404, :string},
         {422, :string},

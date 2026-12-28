@@ -11,6 +11,8 @@ defmodule Gleanex.Client.ChatMetadata do
           icon: Gleanex.Client.IconConfig.t() | nil,
           id: String.t() | nil,
           name: String.t() | nil,
+          roles: [Gleanex.Client.UserRoleSpecification.t()] | nil,
+          status: String.t() | nil,
           updateTime: integer | nil
         }
 
@@ -22,6 +24,8 @@ defmodule Gleanex.Client.ChatMetadata do
     :icon,
     :id,
     :name,
+    :roles,
+    :status,
     :updateTime
   ]
 
@@ -38,6 +42,8 @@ defmodule Gleanex.Client.ChatMetadata do
       icon: {Gleanex.Client.IconConfig, :t},
       id: :string,
       name: :string,
+      roles: [{Gleanex.Client.UserRoleSpecification, :t}],
+      status: {:enum, ["SUCCESS", "ERROR", "IN_PROGRESS", "CANCELLED"]},
       updateTime: :integer
     ]
   end

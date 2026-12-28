@@ -90,6 +90,38 @@ defmodule Gleanex.Client.Tools do
   end
 
   @doc """
+  Execute the specified tool
+
+  Execute the specified tool with provided parameters
+
+  ## Request Body
+
+  **Content Types**: `application/json`
+  """
+  @spec call(body :: Gleanex.Client.ToolsCallRequest.t(), opts :: keyword) ::
+          {:ok, Gleanex.Client.ToolsCallResponse.t()} | {:error, Gleanex.Error.t()}
+  def call(body, opts \\ []) do
+    client = opts[:client] || @default_client
+
+    client.request(%{
+      args: [body: body],
+      call: {Gleanex.Client.Tools, :call},
+      url: "/tools/call",
+      body: body,
+      method: :post,
+      request: [{"application/json", {Gleanex.Client.ToolsCallRequest, :t}}],
+      response: [
+        {200, {Gleanex.Client.ToolsCallResponse, :t}},
+        {400, :null},
+        {401, :null},
+        {404, :null},
+        {429, :null}
+      ],
+      opts: opts
+    })
+  end
+
+  @doc """
   Get end-user authentication status for an action pack.
 
   Reports whether the calling user is already authenticated against the third-party
@@ -150,14 +182,15 @@ defmodule Gleanex.Client.Tools do
   Get tool definitions from a tool server.
 
   Returns the name, description and JSON input schema for the named tools on the
-  specified tool server. Works for both action packs and MCP servers.
+  specified tool server. Works for Glean's built-in tools, tool packs and MCP
+  servers.
 
   `toolNames` is required. Names that do not exist on the server are returned in
   `notFound` rather than failing the request, so a single bad name does not force
   callers into one-at-a-time retries. Matching is case-insensitive and treats `-`
   and `_` as equivalent.
 
-  Native tools are not served; `serverId=native` returns 404.
+  Use `serverId=native` for Glean's built-in tools.
 
   ## Options
 
@@ -189,38 +222,6 @@ defmodule Gleanex.Client.Tools do
   end
 
   @doc """
-  Execute the specified tool
-
-  Execute the specified tool with provided parameters
-
-  ## Request Body
-
-  **Content Types**: `application/json`
-  """
-  @spec tools_call(body :: Gleanex.Client.ToolsCallRequest.t(), opts :: keyword) ::
-          {:ok, Gleanex.Client.ToolsCallResponse.t()} | {:error, Gleanex.Error.t()}
-  def tools_call(body, opts \\ []) do
-    client = opts[:client] || @default_client
-
-    client.request(%{
-      args: [body: body],
-      call: {Gleanex.Client.Tools, :tools_call},
-      url: "/tools/call",
-      body: body,
-      method: :post,
-      request: [{"application/json", {Gleanex.Client.ToolsCallRequest, :t}}],
-      response: [
-        {200, {Gleanex.Client.ToolsCallResponse, :t}},
-        {400, :null},
-        {401, :null},
-        {404, :null},
-        {429, :null}
-      ],
-      opts: opts
-    })
-  end
-
-  @doc """
   List available tools
 
   Returns a filtered set of available tools based on optional tool name parameters. If no filters are provided, all available tools are returned.
@@ -230,15 +231,15 @@ defmodule Gleanex.Client.Tools do
     * `toolNames`: Optional array of tool names to filter by
 
   """
-  @spec tools_list_get(opts :: keyword) ::
+  @spec list(opts :: keyword) ::
           {:ok, Gleanex.Client.ToolsListResponse.t()} | {:error, Gleanex.Error.t()}
-  def tools_list_get(opts \\ []) do
+  def list(opts \\ []) do
     client = opts[:client] || @default_client
     query = Keyword.take(opts, [:toolNames])
 
     client.request(%{
       args: [],
-      call: {Gleanex.Client.Tools, :tools_list_get},
+      call: {Gleanex.Client.Tools, :list},
       url: "/tools/list",
       method: :get,
       query: query,

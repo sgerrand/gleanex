@@ -41,7 +41,8 @@ jobs:
         TAG: ${{ inputs.tag || github.event.release.tag_name }}
       run: |
         version="$(sed -nE 's/^ *@version "([^"]+)".*/\1/p' mix.exs)"
-        if [ "$TAG" != "gleanex-v$version" ]; then
+        # Tags may or may not have the package name in front.
+        if [ "${TAG#gleanex-}" != "v$version" ]; then
           echo "::error::Tag $TAG does not match version $version in mix.exs"
           exit 1
         fi

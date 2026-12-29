@@ -344,6 +344,16 @@ Cutting the GitHub release triggers `.github/workflows/publish.yml`, which runs
 That makes merging the release pull request the point of no return: a Hex
 version can never be reused or withdrawn, only deprecated.
 
+If the publish run fails, fix the cause and publish the same release by hand:
+
+```shell
+gh workflow run publish.yml -f tag=gleanex-v0.2.1
+```
+
+This works at any time, while GitHub only re-runs a failed run for about a
+month. The tag must have a published GitHub release and match the version in
+`mix.exs`.
+
 ## Licence
 
 BSD 2-Clause. Gleanex is not affiliated with or endorsed by Glean.

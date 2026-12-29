@@ -6,6 +6,12 @@ permissions:
 on:
   release:
     types: [released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of an existing release to publish, such as gleanex-v0.2.1
+        required: true
+        type: string
 
 jobs:
   publish:
@@ -14,10 +20,33 @@ jobs:
     env:
       HEX_API_KEY: ${{ secrets.HEX_API_KEY }}
     steps:
+    - name: Check that the tag has a published release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TAG: ${{ inputs.tag || github.event.release.tag_name }}
+      run: |
+        if ! gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --silent; then
+          echo "::error::Could not find a published release for tag $TAG"
+          exit 1
+        fi
+
     - name: Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
+        ref: refs/tags/${{ inputs.tag || github.event.release.tag_name }}
+
+    - name: Check that the tag matches the version in mix.exs
+      env:
+        TAG: ${{ inputs.tag || github.event.release.tag_name }}
+      run: |
+        version="$(sed -nE 's/^ *@version "([^"]+)".*/\1/p' mix.exs)"
+        # Tags may or may not have the package name in front.
+        if [ "${TAG#gleanex-}" != "v$version" ]; then
+          echo "::error::Tag $TAG does not match version $version in mix.exs"
+          exit 1
+        fi
+
     - name: Setup Elixir
       uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
       with:

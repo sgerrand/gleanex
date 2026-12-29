@@ -323,8 +323,8 @@ short-lived GitHub App token.
 Every Conventional Commit landed on `main` is collected into a release pull
 request that stays open and updates itself. Merging it bumps `@version` in
 `mix.exs`, rewrites `CHANGELOG.md`, updates the version in the install snippet
-above, tags the commit `vX.Y.Z` and cuts the GitHub release. Nothing to run by
-hand, and no version to remember to bump.
+above, tags the commit `gleanex-vX.Y.Z` and cuts the GitHub release. Nothing to
+run by hand, and no version to remember to bump.
 
 The install snippet is kept in step by the `x-release-please-start-version` and
 `x-release-please-end` comments around it, with `README.md` listed under
@@ -343,6 +343,16 @@ Cutting the GitHub release triggers `.github/workflows/publish.yml`, which runs
 
 That makes merging the release pull request the point of no return: a Hex
 version can never be reused or withdrawn, only deprecated.
+
+If the publish run fails, fix the cause and publish the same release by hand:
+
+```shell
+gh workflow run publish.yml -f tag=gleanex-v0.2.1
+```
+
+This works at any time, while GitHub only re-runs a failed run for about a
+month. The tag must have a published GitHub release and match the version in
+`mix.exs`.
 
 ## Licence
 

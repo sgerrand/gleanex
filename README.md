@@ -323,8 +323,8 @@ short-lived GitHub App token.
 Every Conventional Commit landed on `main` is collected into a release pull
 request that stays open and updates itself. Merging it bumps `@version` in
 `mix.exs`, rewrites `CHANGELOG.md`, updates the version in the install snippet
-above, tags the commit `gleanex-vX.Y.Z` and cuts the GitHub release. Nothing to
-run by hand, and no version to remember to bump.
+above, tags the commit `vX.Y.Z` and cuts the GitHub release. Nothing to run by
+hand, and no version to remember to bump.
 
 The install snippet is kept in step by the `x-release-please-start-version` and
 `x-release-please-end` comments around it, with `README.md` listed under

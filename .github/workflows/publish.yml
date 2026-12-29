@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Tag of an existing release to publish, such as gleanex-v0.2.1
+        description: Tag of an existing release to publish, such as v0.2.1
         required: true
         type: string
 

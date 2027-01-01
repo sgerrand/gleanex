@@ -32,7 +32,13 @@
       # a commit touches one of these files. Needs arbitre on PATH.
       {GitHoox.Hooks.Shell,
        run: "arbitre",
-       files: [".github/workflows/*.yml", ".github/dependabot.yml", ".github/arbitre.yaml"]}
+       files: [
+         ".github/workflows/*.yml",
+         ".github/workflows/*.yaml",
+         ".github/dependabot.yml",
+         ".github/dependabot.yaml",
+         ".github/arbitre.yaml"
+       ]}
     ],
     pre_push: [
       # Shell, not the dedicated hooks: the compile flags and `mix test --cover`

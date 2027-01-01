@@ -142,8 +142,8 @@ jobs:
       # local `mado check` behaves the same as CI.
       - uses: akiomik/mado@176308a272e4057641ae1732e7b87c243b0c7829 # v0.4.0
 
-  workflows:
-    name: Workflows
+  lint-github-actions:
+    name: Lint GitHub Actions
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -285,7 +285,7 @@ jobs:
       - generated
       - lint
       - markdown
-      - workflows
+      - lint-github-actions
     runs-on: ubuntu-latest
     permissions: {}
     steps:

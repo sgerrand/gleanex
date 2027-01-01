@@ -27,7 +27,12 @@
       # Markdown lint. It checks the whole tree rather than the staged files,
       # but the files glob keeps it out of the way of commits that touch no
       # Markdown. Needs mado on PATH; without it the hook fails.
-      {GitHoox.Hooks.Shell, run: "mado check .", files: ["**/*.md"]}
+      {GitHoox.Hooks.Shell, run: "mado check .", files: ["**/*.md"]},
+      # Workflow lint. Like mado, it checks the whole repository, but only when
+      # a commit touches one of these files. Needs arbitre on PATH.
+      {GitHoox.Hooks.Shell,
+       run: "arbitre",
+       files: [".github/workflows/*.yml", ".github/dependabot.yml", ".github/arbitre.yaml"]}
     ],
     pre_push: [
       # Shell, not the dedicated hooks: the compile flags and `mix test --cover`

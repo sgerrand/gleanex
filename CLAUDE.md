@@ -18,8 +18,9 @@ mix docs
 `mix git_hoox.install` writes git hooks via `git_hoox`, configured in
 `.git_hoox.exs` at the repository root. pre-commit runs
 `mix format --check-formatted`, `mix credo --strict`,
-`mix deps.unlock --check-unused` and `mado check .`; the first two see
-staged files only, and the last two only run when the commit touches
+`mix deps.unlock --check-unused`, `mado check .` and `arbitre` (GitHub Actions
+lint, set up in `.github/arbitre.yaml`); the first two see
+staged files only, and the last three only run when the commit touches
 what they check. pre-push runs
 `mix compile --warnings-as-errors` and `mix test --cover`. Dialyzer is in
 neither, because

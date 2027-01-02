@@ -287,11 +287,19 @@ checks CI does, split by how long they take, plus two CI does not:
 
 - **pre-commit** — `mix format --check-formatted`, `mix credo --strict`,
   `mix deps.unlock --check-unused` when the commit touches `mix.exs` or
-  `mix.lock`, and `mado check .` when it touches Markdown.
+  `mix.lock`, `mado check .` when it touches Markdown, and `arbitre` when it
+  touches `.github`, or an `action.yml` or `action.yaml` file in any directory.
 - **pre-push** — `mix compile --warnings-as-errors` and `mix test --cover`.
 
 Dialyzer is in neither. Its first run builds a PLT that takes minutes, which is
 too long to sit in front of a push, so CI runs it on a cached PLT instead.
+
+The GitHub Actions check needs [arbitre](https://github.com/jdx/arbitre):
+
+```sh
+brew tap jdx/arbitre https://github.com/jdx/arbitre
+brew install --cask jdx/arbitre/arbitre
+```
 
 Skip a hook with `git commit --no-verify` or `git push --no-verify`. The tasks
 live in `.git_hoox.exs` at the repository root; re-run `mix git_hoox.install`

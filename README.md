@@ -355,7 +355,7 @@ version can never be reused or withdrawn, only deprecated.
 If the publish run fails, fix the cause and publish the same release by hand:
 
 ```shell
-gh workflow run publish.yml -f tag=gleanex-v0.2.1
+gh workflow run publish.yml -f tag=v0.2.1
 ```
 
 This works at any time, while GitHub only re-runs a failed run for about a

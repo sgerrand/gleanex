@@ -120,6 +120,9 @@ jobs:
       # Fails if mix.lock has entries no longer reachable from mix.exs.
       - run: mix deps.unlock --check-unused
 
+      # Fails on retired packages and on packages with security advisories.
+      - run: mix hex.audit
+
       # Pinned rather than run across the matrix: the formatter's output moves
       # between Elixir versions, so checking it on more than one would ask the
       # tree to satisfy every version at once.

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Tag of an existing release to publish, such as gleanex-v0.2.1
+        description: Tag of an existing release to publish, such as v0.2.1
         required: true
         type: string
 
@@ -41,8 +41,7 @@ jobs:
         TAG: ${{ inputs.tag || github.event.release.tag_name }}
       run: |
         version="$(sed -nE 's/^ *@version "([^"]+)".*/\1/p' mix.exs)"
-        # Tags may or may not have the package name in front.
-        if [ "${TAG#gleanex-}" != "v$version" ]; then
+        if [ "$TAG" != "v$version" ]; then
           echo "::error::Tag $TAG does not match version $version in mix.exs"
           exit 1
         fi

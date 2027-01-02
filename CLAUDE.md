@@ -178,10 +178,13 @@ decide version bumps and build the changelog, so the type prefix is functional,
 not stylistic. `CHANGELOG.md` is generated; do not hand-edit it.
 
 Releasing is fully automated and ends in an irreversible step. Merging the
-release pull request tags the commit and cuts the GitHub release, which triggers
-`.github/workflows/publish.yml` and runs `mix hex.publish --yes`. A Hex version
-can never be reused or withdrawn, only deprecated, so treat merging that pull
-request as the point of no return.
+release pull request tags the commit `vX.Y.Z` and cuts the GitHub release, which
+triggers `.github/workflows/publish.yml` and runs `mix hex.publish --yes`. A Hex
+version can never be reused or withdrawn, only deprecated, so treat merging that
+pull request as the point of no return.
+
+If the publish run fails, fix the cause and publish the same release by hand:
+`gh workflow run publish.yml -f tag=v0.2.1`.
 
 ## Known false positives
 
